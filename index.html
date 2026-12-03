@@ -348,6 +348,12 @@ h2{font-size:clamp(24px,3.5vw,32px);margin:0 0 8px}
 .why div{background:var(--soft);border-radius:14px;padding:18px}
 .why h3{margin:0 0 6px;font-size:17px}
 .why p{margin:0;color:var(--muted);font-size:15px}
+.transplant-stats{margin:0 0 20px;padding:clamp(14px,3vw,24px);background:var(--card);border:1px solid var(--line);border-radius:16px}
+.transplant-stats h3{margin:0 0 8px;font-size:20px}
+.stat-highlights{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,175px),1fr));gap:10px;padding:0;margin:0 0 16px;list-style:none}
+.stat-highlights li{padding:10px 12px;background:var(--soft);border-radius:12px;font-size:14px}
+.stat-highlights strong{display:block;font-size:23px;font-variant-numeric:tabular-nums}
+.stat-note{margin:10px 0 0;color:var(--muted);font-size:13px}
 .controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:18px}
 .search{flex:1 1 240px;padding:13px 16px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:16px}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
@@ -395,6 +401,19 @@ function el(tag, attrs = {}, ...kids) {
   return n;
 }
 
+function transplantStats() {
+  const highlights = [
+    ["109,817", "people on the waiting list (July 2026)"],
+    ["23,790", "living and deceased donors in 2025"],
+    ["12", "people die each day waiting for a transplant"],
+  ];
+  return el("div", { class: "transplant-stats" },
+    el("h3", {}, "The U.S. organ shortage in numbers"),
+    el("ul", { class: "stat-highlights" }, highlights.map(([value, label]) => el("li", {}, el("strong", {}, value), label))),
+    el("p", { class: "stat-note" }, "U.S. figures only. Source: ", el("a", { href: "https://www.organdonor.gov/learn/organ-donation-statistics" }, "HRSA / OPTN statistics"), "."),
+  );
+}
+
 function card(c) {
   const sys = SYSTEMS[c.system];
   return el("article", { class: "card", id: "c-" + c.name.replace(/\W+/g, "-").toLowerCase() },
@@ -433,9 +452,10 @@ const app = {
     // ---- Why
     main.append(el("section", {},
       el("h2", {}, "Why it matters"),
-      el("p", { class: "lead one-line" }, "In every country, more people need a transplant than there are donors. Every registration helps close that gap."),
+      el("p", { class: "lead" }, "There aren’t enough donated organs for everyone who needs a transplant. Registering can help close that gap."),
+      transplantStats(),
       el("div", { class: "why" },
-        el("div", {}, el("h3", {}, "It's a gift that heals families"), el("p", {}, "Heart, lungs, liver, kidneys, pancreas and intestines can save lives. Corneas, skin, bone and heart valves can restore sight and mobility.")),
+        el("div", {}, el("h3", {}, "One decision helps in so many ways"), el("p", {}, "Heart, lungs, liver, kidneys, pancreas and intestines can save lives. Corneas, skin, bone and heart valves can restore sight and mobility.")),
         el("div", {}, el("h3", {}, "It takes minutes"), el("p", {}, "In most places you can register online. In others, it starts with a conversation with your family.")),
         el("div", {}, el("h3", {}, "It spares your family a hard choice"), el("p", {}, "Families are almost always involved. When they already know what you wanted, it's easier for them to say yes.")),
       ),
